@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview one ad in 12 standard display sizes | fluidads</title>
+<meta name="description" content="Open an image or type your copy and see it in 12 display ad sizes. Set the crop, check what gets cut, watch file weight and export PNGs.">
+<link rel="canonical" href="https://fluidads.github.io/">
+<meta property="og:title" content="Preview one ad in 12 standard display sizes">
+<meta property="og:description" content="Set the crop, check what gets cut and export every size. Your image stays on your device.">
+<meta property="og:url" content="https://fluidads.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2346494d'/%3E%3Cpath d='M5 6h22v6H5zM5 15h6v12H5zM14 15h13v12H14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Ad size previewer</h1><div class="acts"><button type="button" id="all">Download all as a zip</button><span id="msg" role="status"></span></div></header>
+<main>
+<form id="form" autocomplete="off">
+  <fieldset><legend>Picture</legend>
+    <label for="file">Image file</label><input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
+    <div id="imgtools" hidden>
+      <p id="focush">Click the picture to centre the box on what matters. Use the sliders for exact control.</p>
+      <div id="pic"><canvas id="src" role="img" aria-label="Your picture, with the important area outlined"></canvas><div id="area"></div></div>
+      <label for="fx">Left to right</label><input type="range" id="fx" min="0" max="100" value="50">
+      <label for="fy">Top to bottom</label><input type="range" id="fy" min="0" max="100" value="50">
+      <label for="aw">Box width</label><input type="range" id="aw" min="2" max="100" value="30">
+      <label for="ah">Box height</label><input type="range" id="ah" min="2" max="100" value="40">
+      <button type="button" id="drop">Remove picture</button>
+    </div></fieldset>
+  <fieldset><legend>Copy</legend>
+    <label for="headline">Headline</label><textarea id="headline" rows="2" maxlength="200">Fresh bread every morning</textarea>
+    <label for="button">Button</label><input id="button" maxlength="40" value="See times">
+    <div class="cols"><div><label for="bg">Background</label><input type="color" id="bg" value="#f6c945"></div><div><label for="fg">Text</label><input type="color" id="fg" value="#1f1a10"></div><div><label for="bb">Button</label><input type="color" id="bb" value="#1f1a10"></div></div>
+    <p id="contrast" role="status"></p></fieldset>
+  <fieldset><legend>Checks and export</legend>
+    <label for="margin">Safe margin, px</label><input type="number" id="margin" min="0" max="20" value="8">
+    <label class="inline"><input type="checkbox" id="guides" checked> Show the safe margin in previews</label>
+    <label for="limit">Weight limit for every size, kB</label><input type="number" id="limit" min="1" max="10000" placeholder="IAB guideline" aria-describedby="lh"><p id="lh">Leave empty to use the IAB guideline where the size has one. Your network's limit may differ.</p>
+    <label for="type">File type</label><select id="type"><option value="image/png">PNG</option><option value="image/jpeg">JPEG, smaller for photos</option></select>
+    <div id="qrow" hidden><label for="quality">JPEG quality</label><input type="range" id="quality" min="40" max="95" value="82"></div></fieldset>
+</form>
+<section aria-label="Ad previews"><p id="sum" role="status"></p><div id="ads"></div></section>
+</main>
+<footer><p>Images are read on your device and never uploaded. Previews show at actual size where the screen has room.</p><p>Sizes and weights come from the <a href="https://www.iab.com/wp-content/uploads/2019/04/IABNewAdPortfolio_LW_FixedSizeSpec.pdf">IAB fixed size specification</a> and <a href="https://support.google.com/admanager/answer/1100453">Google Ad Manager's size list</a>, read in December 2026. Not affiliated with IAB, Google or any ad network.</p><p>Open source under MIT. <a href="https://github.com/fluidads/fluidads.github.io">Code and issues on GitHub</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
