@@ -11,8 +11,16 @@
 <meta property="og:url" content="https://fluidads.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2346494d'/%3E%3Cpath d='M5 6h22v6H5zM5 15h6v12H5zM14 15h13v12H14z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>fluidads</strong> <span>Preview one ad in 12 standard sizes and export them all.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/fluidads/fluidads.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <header><h1>Ad size previewer</h1><div class="acts"><button type="button" id="all">Download all as a zip</button><span id="msg" role="status"></span></div></header>
 <main>
 <form id="form" autocomplete="off">
@@ -41,6 +49,31 @@
 </form>
 <section aria-label="Ad previews"><p id="sum" role="status"></p><div id="ads"></div></section>
 </main>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What are display ad sizes?</h2><div>
+<p class="gd-lead">Banner ads on websites come in fixed sizes, from a wide 728 × 90 strip to a tall 160 × 600 column. One picture has to survive all of them. A photo that looks great in a square can lose the product entirely when it is cut down to a strip.</p>
+<p>This page shows every size at once. Add a picture, a headline and a button, mark the part of the picture that matters, and all 12 crops follow. Any size that cuts into that part is flagged, along with text that is hard to read and files that are too heavy.</p>
+<h3>Who it’s for</h3>
+<ul><li>Small businesses making their own ads</li><li>Designers checking crops before a client call</li><li>Marketers who need every size by this afternoon</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>Add a picture or just text</h3><p>Images are read on your device and never uploaded.</p></li>
+<li><h3>Mark what matters</h3><p>Put the box over the face, product or logo. Every crop centers on it.</p></li>
+<li><h3>Read the flags</h3><p>Each size shows whether it fits, its file weight and its limit.</p></li>
+<li><h3>Export</h3><p>Save one size, or download all 12 in a zip as PNG or JPEG.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>One photo, two very different cuts</h3><p class="gd-l">You enter</p><pre tabindex="0">A 1200 × 800 photo</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">728 × 90 uses a strip 148 px tall
+160 × 600 uses a column 213 px wide</pre><p>Both keep less than a fifth of the photo, so where you put the box matters.</p></div>
+<div class="gd-ex"><h3>A photo that is too heavy</h3><p class="gd-l">You enter</p><pre tabindex="0">Medium rectangle, PNG, over 150 kB</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">Switch the file type to JPEG and lower the quality</pre><p>150 kB is the IAB guideline for this size. Your ad network’s own limit may differ.</p></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>Which sizes should I make first?</h3>
+<p>300 × 250, 728 × 90 and 320 × 50 are a sensible start, covering in-page, desktop banner and phone. Check which sizes your network accepts.</p>
+<h3>Can it make animated ads?</h3>
+<p>No. Exports are still images, and only the first frame of an animated file is used.</p>
+<h3>Why does the text look different on another computer?</h3>
+<p>It uses the Helvetica or Arial installed on your device. The exported picture won’t change once saved.</p></div></div>
+</div>
+<!-- /guide -->
 <footer><p>Images are read on your device and never uploaded. Previews show at actual size where the screen has room.</p><p>Sizes and weights come from the <a href="https://www.iab.com/wp-content/uploads/2019/04/IABNewAdPortfolio_LW_FixedSizeSpec.pdf">IAB fixed size specification</a> and <a href="https://support.google.com/admanager/answer/1100453">Google Ad Manager's size list</a>, read in December 2026. Not affiliated with IAB, Google or any ad network.</p><p>Open source under MIT. <a href="https://github.com/fluidads/fluidads.github.io">Code and issues on GitHub</a></p></footer>
 <script type="module" src="app.js"></script>
 </body>
